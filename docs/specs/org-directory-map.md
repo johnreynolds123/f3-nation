@@ -114,6 +114,9 @@ unpopulated tier for one branch requires no per-level code.
   leadership (or the nearest higher-level admins) so that I know who to contact.
 - As a **PAX sharing a view**, I want the URL to encode the org I'm looking at
   so that a link reopens the same view.
+- As a **visitor on the Map view** looking at the Nation, a sector, a territory
+  or an area, I want to see each listed person's home region beside their name,
+  as in the Table view, so that I know where they are from.
 - As a **visitor exploring a region**, I want to click a region to see its AOs
   as pins on the map and open a pin to view that location's AOs — their
   leadership, contact links, and active-event count.
@@ -539,6 +542,13 @@ unpopulated tier for one branch requires no per-level code.
 - **AC-12** — GIVEN an org WHEN the visitor hovers (debounced) or selects it
   THEN the panel shows its name, type, email/social links when present,
   descendant counts, footprint (for regions), and leadership.
+- **AC-60** — GIVEN the Nation, a sector, a territory or an area in the panel
+  THEN each person under Positions and Roles shows their home region in
+  parentheses after their F3 name, e.g. "Gator (Coral Gables)", as the Table
+  does (AC-26); the parentheses are omitted when the person has no active home
+  region, or the API is too old to give it. For a region, and in the AO
+  location panel (AC-18), only the F3 name shows, since those people are
+  normally from that region.
 - **AC-13** — GIVEN an org THEN the counts panel shows one row per navigable
   layer strictly below that org's rank, ordered root→leaf (depth-agnostic).
 - **AC-14** — GIVEN an org with no admins on its own record THEN the panel
@@ -611,6 +621,10 @@ unpopulated tier for one branch requires no per-level code.
   private events, and anything under an inactive ancestor org are excluded.
   Location/AO counts never double-count an AO across co-located records
   (records sharing coordinates merge, taking the max AO count).
+- **AC-61** — GIVEN the org endpoint WHEN the client calls
+  `GET /v1/org-chart/{orgId}` for any org THEN each entry in `positions` and
+  `roles` includes `homeRegionName`, null when the person has no home region
+  or it, or an org above it, is inactive (as in AC-30).
 - **AC-30** — GIVEN the leadership endpoint WHEN the client calls
   `GET /v1/org-chart/leadership` THEN it returns, in one response, every
   active non-AO org whose ancestors are all active, Nation included, whether
@@ -745,6 +759,11 @@ caller.
     with other orgs missing roles); with Region "Admin" checked in the Role
     filter only open admin rows show; the CSV has Type "Role"; unchecking
     Show Roles hides them and disables Show open roles (AC-48).
+
+18. On the Map, select a sector: each person under Positions and Roles shows
+    their home region after their name, the same as in the Table; someone with
+    no home region shows only their name. Drill to a region: names show without
+    home regions (AC-60, AC-61).
 
 ## 8. Observability
 
